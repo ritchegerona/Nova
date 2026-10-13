@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#0f2a3d"/><stop offset="1" stop-color="#03080f"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.35" stop-color="#bdf6ff"/>
+      <stop offset="0.7" stop-color="#56d6ff" stop-opacity="0.55"/><stop offset="1" stop-color="#56d6ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)"/>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="none" stroke="#56d6ff" stroke-opacity="0.35" stroke-width="6"/>
+  <g fill="none" stroke="#56d6ff" transform="translate(512 512)">
+    <circle r="330" stroke-width="6" stroke-dasharray="6 26" opacity="0.7"/>
+    <circle r="290" stroke-width="10" stroke-dasharray="180 40 20 40" opacity="0.9"/>
+    <circle r="230" stroke-width="22" stroke="#9ef3ff"/>
+    <g stroke-width="8" fill="#56d6ff" fill-opacity="0.15">
+      <rect x="-28" y="-214" width="56" height="70" rx="6"/>
+      <rect x="-28" y="-214" width="56" height="70" rx="6" transform="rotate(45)"/>
+      <rect x="-28" y="-214" width="56" height="70" rx="6" transform="rotate(90)"/>
+      <rect x="-28" y="-214" width="56" height="70" rx="6" transform="rotate(135)"/>
+      <rect x="-28" y="-214" width="56" height="70" rx="6" transform="rotate(180)"/>
+      <rect x="-28" y="-214" width="56" height="70" rx="6" transform="rotate(225)"/>
+      <rect x="-28" y="-214" width="56" height="70" rx="6" transform="rotate(270)"/>
+      <rect x="-28" y="-214" width="56" height="70" rx="6" transform="rotate(315)"/>
+    </g>
+    <circle r="190" fill="url(#core)" stroke="none"/>
+    <polygon points="0,-110 95,55 -95,55" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/>
+    <circle r="40" fill="#ffffff" stroke="#bdf6ff" stroke-width="6"/>
+  </g>
+  <text x="512" y="905" text-anchor="middle" font-family="Menlo, monospace" font-size="72" font-weight="700" letter-spacing="18" fill="#ffc35a">NOVA</text>
+</svg>

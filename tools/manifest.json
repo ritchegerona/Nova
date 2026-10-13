@@ -1,0 +1,253 @@
+{
+ "manifest_version": 1,
+ "description": "Standalone operator tools bundled with NOVA. Not part of the agent tool catalog.",
+ "authorization_required": true,
+ "authorization": {
+  "mechanism": "local root (sudo) password verified by sudo; nothing stored",
+  "manager": "exploitation/authorize.py",
+  "password_env": "NOVA_ROOT_PASSWORD",
+  "legacy_password_env": "NOVA_TOOLS_AUTH_PASSWORD",
+  "config_env": "NOVA_TOOLS_AUTH",
+  "lockout": "none (sudo-side)"
+ },
+ "categories": {
+  "inventory": {
+   "purpose": "Host discovery and baseline drift detection",
+   "tools": [
+    {
+     "name": "passive_network_inventory.py",
+     "origin": "built",
+     "summary": "Passive ARP inventory of the local subnet; ARP-cache fallback for non-root."
+    },
+    {
+     "name": "baseline_comparator.py",
+     "origin": "built",
+     "summary": "Diff current inventory vs baseline; flags new hosts, MAC changes, removals."
+    }
+   ]
+  },
+  "recon": {
+   "purpose": "Port scanning, DNS enumeration, WHOIS/RDAP, and OSINT harvesting",
+   "tools": [
+    {
+     "name": "port_scanner.py",
+     "origin": "built",
+     "summary": "Concurrent TCP connect scan with optional banner grabbing; CIDR/target-file input, JSON output."
+    },
+    {
+     "name": "subdomain_enum.py",
+     "origin": "built",
+     "summary": "DNS brute-force subdomain enumeration with wildcard detection."
+    },
+    {
+     "name": "whois_rdap.py",
+     "origin": "built",
+     "summary": "WHOIS (port 43) and RDAP lookup with IANA referral following; JSON output."
+    },
+    {
+     "name": "theharvester.py",
+     "origin": "third-party wrapper",
+     "summary": "Wrapper for theHarvester email, subdomain, and host harvesting from public sources."
+    },
+    {
+     "name": "spiderfoot.py",
+     "origin": "third-party wrapper",
+     "summary": "Wrapper for SpiderFoot (200+ OSINT modules)."
+    },
+    {
+     "name": "recon_ng.py",
+     "origin": "third-party wrapper",
+     "summary": "Wrapper for Recon-ng modular OSINT framework."
+    },
+    {
+     "name": "maltego.py",
+     "origin": "third-party wrapper",
+     "summary": "Wrapper for Maltego CE; GraphML export for visual link analysis."
+    },
+    {
+     "name": "artex_global.py",
+     "origin": "third-party wrapper",
+     "summary": "Wrapper for ARTEX Global autonomous multi-agent pen-test framework: docker compose lifecycle, /api/health wait, read-only host triage."
+    }
+   ]
+  },
+  "web": {
+   "purpose": "Web misconfiguration scanning, content discovery, TLS audit",
+   "tools": [
+    {
+     "name": "web_vuln_scan.py",
+     "origin": "built",
+     "summary": "Read-only scan of headers, cookies, CORS, methods, exposed paths, listing, version disclosure, TLS."
+    },
+    {
+     "name": "dir_buster.py",
+     "origin": "built",
+     "summary": "Content discovery with wildcard/soft-404 filtering and extension expansion."
+    },
+    {
+     "name": "tls_audit.py",
+     "origin": "built",
+     "summary": "Protocol support, negotiated cipher, certificate subject/SAN/expiry."
+    }
+   ]
+  },
+  "cracking": {
+   "purpose": "Hash identification, offline cracking, wordlist generation",
+   "tools": [
+    {
+     "name": "hash_identifier.py",
+     "origin": "built",
+     "summary": "Identify hash formats from prefix/shape."
+    },
+    {
+     "name": "hash_cracker.py",
+     "origin": "built",
+     "summary": "Multiprocessing dictionary cracker (MD5/SHA*/NTLM/crypt) with mutation rules."
+    },
+    {
+     "name": "wordlist_generator.py",
+     "origin": "built",
+     "summary": "Case/leet/suffix wordlist mutations bounded by length and count."
+    }
+   ]
+  },
+  "exploitation": {
+   "purpose": "Authorized-only exploitation (runner + planner) and default-credential hygiene",
+   "tools": [
+    {
+     "name": "authorize.py",
+     "origin": "built",
+     "summary": "Verify the local root (sudo) password via sudo; nothing is stored or logged."
+    },
+    {
+     "name": "exploit_runner.py",
+     "origin": "built",
+     "summary": "Authorized-only, non-destructive proof-of-access checks (traversal read, exposed files, default creds, unauth Redis, anon FTP) with evidence metadata.",
+     "authorization_gate": true,
+     "executes": true
+    },
+    {
+     "name": "exploit_planner.py",
+     "origin": "built",
+     "summary": "Planning surface: maps services/findings to techniques, detection steps, evidence, references.",
+     "authorization_gate": true
+    },
+    {
+     "name": "default_cred_check.py",
+     "origin": "built",
+     "summary": "Small fixed default-credential list against HTTP Basic/FTP, rate-limited, masked.",
+     "authorization_gate": true,
+     "executes": true
+    }
+   ]
+  },
+  "wireless": {
+   "purpose": "Wi-Fi rogue-AP detection and wifite wrapper",
+   "tools": [
+    {
+     "name": "rogue_ap_detector.py",
+     "origin": "built",
+     "summary": "Compare nearby APs against an authorized SSID->BSSID allow-list."
+    },
+    {
+     "name": "wifite_py3_minimal.py",
+     "origin": "third-party wrapper (stub)",
+     "summary": "Minimal Python 3 placeholder for wifite; points to upstream."
+    },
+    {
+     "name": "wifi_recon.py",
+     "origin": "built",
+     "summary": "Passive Wi-Fi recon and encryption audit; flags open/WEP/WPS/WPA1/TKIP. Live scan (root) or airodump CSV. No injection.",
+     "authorization_required": false
+    },
+    {
+     "name": "wifi_capture.py",
+     "origin": "built",
+     "summary": "Authorized, scope+sudo-gated PMKID/passive WPA handshake capture. No deauthentication, injection, or evil-twin.",
+     "authorization_required": true
+    },
+    {
+     "name": "wifi_crack.py",
+     "origin": "built",
+     "summary": "Offline WPA/WPA2 passphrase recovery (hashcat 22000 or aircrack-ng) from a captured handshake/PMKID. Fully offline.",
+     "authorization_required": true
+    }
+   ]
+  },
+  "reporting": {
+   "purpose": "Report rendering",
+   "tools": [
+    {
+     "name": "generate_report.py",
+     "origin": "built",
+     "summary": "Render a Markdown report to PDF/DOCX (scenario-specific hardcoded paths)."
+    }
+   ]
+  },
+  "forensics": {
+   "purpose": "File and image forensics: metadata, ELA, noise and document analysis",
+   "tools": [
+    {
+     "name": "forensic_toolkit.py",
+     "origin": "built",
+     "summary": "Runs every available forensic check (installed tools plus the scripts here) on one file."
+    },
+    {
+     "name": "ela_analysis.py",
+     "origin": "built",
+     "summary": "Error Level Analysis (ELA) for JPEG manipulation detection; writes ela.png."
+    },
+    {
+     "name": "ela_stats.py",
+     "origin": "built",
+     "summary": "8x8 grid statistics over the ELA map from ela_analysis.py."
+    },
+    {
+     "name": "noise_check.py",
+     "origin": "built",
+     "summary": "Noise consistency across image quadrants."
+    },
+    {
+     "name": "osin_deep_forensic.py",
+     "origin": "built",
+     "summary": "Deep JPEG forensics: segments, EXIF, 8BIM, entropy, embedded strings."
+    },
+    {
+     "name": "docx_analysis.py",
+     "origin": "built",
+     "summary": "Word document metadata and structure analysis; JSON output."
+    },
+    {
+     "name": "pptx_analysis.py",
+     "origin": "built",
+     "summary": "PowerPoint metadata and structure analysis; JSON output."
+    },
+    {
+     "name": "xlsx_analysis.py",
+     "origin": "built",
+     "summary": "Excel workbook metadata and structure analysis; JSON output."
+    },
+    {
+     "name": "install_forensic_tools.sh",
+     "origin": "built",
+     "summary": "Installs the external forensic tools and the Python venv the toolkit uses."
+    }
+   ]
+  },
+  "office": {
+   "purpose": "Reusable Python library: documents, reports, image enhancement, file formatting",
+   "tools": [
+    {
+     "name": "office.py",
+     "origin": "built",
+     "summary": "CLI: convert Markdown/CSV to DOCX/PDF/PPTX/XLSX, enhance/resize/convert/compress images, format text files."
+    },
+    {
+     "name": "novaoffice/",
+     "origin": "built",
+     "summary": "Importable package: documents, reports (Report builder), images, files."
+    }
+   ]
+  }
+ }
+}

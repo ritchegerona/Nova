@@ -1,0 +1,7 @@
+{
+  "folders": ["~/Projects"],
+  "private": "~/.nova-tools",
+  "allow_changes": false,
+  "proof_commands": [],
+  "language": "tl"
+}
