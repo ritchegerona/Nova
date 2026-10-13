@@ -1,0 +1,2 @@
+class CareError(Exception):
+    pass

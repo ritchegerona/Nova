@@ -1,0 +1,27 @@
+{
+  "name": "nova-web",
+  "private": true,
+  "version": "3.3.0",
+  "type": "module",
+  "description": "NOVA web frontend: React + TypeScript over the local Rust agent's REST + WebSocket API",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "check:markdown": "esbuild scripts/markdown-check.tsx --bundle --platform=node --jsx=automatic --log-level=error --outfile=node_modules/.cache/markdown-check.cjs && node node_modules/.cache/markdown-check.cjs",
+    "check:core": "esbuild scripts/core-check.ts --bundle --platform=node --log-level=error --outfile=node_modules/.cache/core-check.cjs && node node_modules/.cache/core-check.cjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.2",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.9"
+  }
+}

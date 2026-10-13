@@ -1,0 +1,94 @@
+name: Desktop app
+
+# Checks the `desktop` feature on pull requests; on a v* tag builds the macOS
+# .dmg and the Linux tarball and attaches them to a GitHub Release. The
+# packages carry only NOVA: the tools it uses are installed on the user's
+# machine by scripts/install-deps.sh.
+on:
+  pull_request:
+  push:
+    tags: ["v*"]
+  # Manual run (Actions tab or `gh workflow run desktop.yml`): builds the Linux
+  # .deb and keeps it as a workflow artifact; nothing is released.
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: WebKitGTK headers
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev
+      - name: cargo clippy --features desktop
+        run: cargo clippy --bin nova --features desktop -- -D warnings
+
+  package:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-22.04, macos-latest]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: WebKitGTK headers
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev
+      - name: Build the macOS app
+        if: runner.os == 'macOS'
+        run: scripts/make-mac-app.sh --dmg
+      - name: Build the Linux package
+        if: runner.os == 'Linux'
+        run: scripts/package-linux.sh --deb
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.dmg
+            dist/*.tar.gz
+            dist/*.deb
+
+  deb:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: WebKitGTK headers
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev
+      - name: Build the .deb
+        run: scripts/package-linux.sh --deb
+      - name: Install it and run it once
+        run: |
+          sudo apt-get install -y ./dist/nova_*_amd64.deb
+          nova --version
+          test -f /usr/share/nova/web/index.html
+          # the operator tools (incl. wireless) ship in the package
+          test -f /usr/share/nova/tools/custom/wireless/wifi_recon.py
+          python3 /usr/share/nova/tools/custom/wireless/wifi_recon.py --selfcheck
+          python3 /usr/share/nova/tools/custom/wireless/wifi_capture.py --selfcheck
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nova-deb
+          path: dist/*.deb

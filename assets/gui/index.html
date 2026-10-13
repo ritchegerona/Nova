@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA Dashboard</title>
+<link rel="stylesheet" href="/assets/gui/style.css">
+</head>
+<body>
+
+<!-- Background scanlines / CRT overlay -->
+<div class="scanlines"></div>
+<div class="vignette"></div>
+
+<div class="dashboard">
+
+  <!-- Top HUD bar -->
+  <header class="hud-top">
+    <div class="brand">
+      <span class="glitch" data-text="NOVA">NOVA</span>
+      <span class="sub">AI ASSISTANT</span>
+    </div>
+    <div class="hud-status" id="hud-status">
+      <span class="pulse-dot"></span>
+      <span id="voice-state">IDLE</span>
+      <span class="separator">|</span>
+      <span id="mic-level">MIC: 0%</span>
+      <span class="separator">|</span>
+      <span id="speak-mode">REPLIES: ON</span>
+    </div>
+    <div class="hud-time" id="hud-time">00:00:00</div>
+  </header>
+
+  <!-- Left: Chat panel -->
+  <section class="panel chat-panel">
+    <div class="panel-header">
+      <span class="panel-title">COMMS LINK</span>
+      <span class="panel-dot pulse"></span>
+    </div>
+    <div class="chat-scroll" id="chat-scroll">
+      <div class="msg system" id="welcome-msg">
+        <div class="msg-avatar">NOVA</div>
+        <div class="msg-body">
+          <div class="msg-text">NOVA interface online. Voice transcription active. Ready for input.</div>
+          <div class="msg-time" id="welcome-time"></div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-input-wrap">
+      <input type="text" id="chat-input" placeholder="Type a command or press LISTEN..." autocomplete="off">
+      <button id="btn-send" class="btn btn-send">SEND</button>
+      <button id="btn-listen" class="btn btn-listen">LISTEN (F5)</button>
+    </div>
+  </section>
+
+  <!-- Right: Voice response + system readouts -->
+  <section class="panel voice-panel">
+    <div class="panel-header">
+      <span class="panel-title">VOICE RESPONSE</span>
+      <span class="panel-dot pulse" id="voice-dot"></span>
+    </div>
+
+    <div class="voice-hud">
+      <div class="voice-meter-wrap">
+        <div class="voice-meter-label">MIC LEVEL</div>
+        <div class="voice-meter-bar">
+          <div class="voice-meter-fill" id="voice-meter-fill"></div>
+        </div>
+      </div>
+      <div class="voice-state-chip" id="voice-chip">IDLE</div>
+    </div>
+
+    <div class="voice-transcript">
+      <div class="vt-header">
+        <span class="vt-col vt-col-user">USER</span>
+        <span class="vt-col vt-col-reply">SPOKEN REPLY</span>
+      </div>
+      <div class="vt-scroll" id="vt-scroll">
+        <div class="vt-empty">No voice turns yet. Press LISTEN to begin.</div>
+      </div>
+    </div>
+
+    <div class="voice-controls">
+      <button id="btn-speak-toggle" class="btn btn-toggle on">REPLIES: ON</button>
+      <button id="btn-clear-vt" class="btn btn-clear">CLEAR</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="/assets/gui/app.js"></script>
+</body>
+</html>

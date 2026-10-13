@@ -1,0 +1,51 @@
+/* NOVA PDF exports (chat and report). Print-friendly: white page, dark text,
+   NOVA cyan accents. Used by /api/v1/export; JavaScript is off when printing. */
+@page { size: A4; margin: 16mm 14mm 18mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 10.5pt/1.55 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #10202b; }
+h1, h2, h3, h4 { color: #062a3a; line-height: 1.25; break-after: avoid; }
+h1 { font-size: 20pt; margin: 0 0 4pt; }
+h2 { font-size: 14pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 2px solid #19b8de; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; }
+p { margin: 4pt 0; }
+a { color: #0a7fa3; }
+code { font: 9pt "SF Mono", Menlo, monospace; background: #eef6f9; padding: 0 3px; border-radius: 3px; }
+pre { font: 8.5pt/1.45 "SF Mono", Menlo, monospace; background: #f3f8fa; border: 1px solid #d5e6ec; border-left: 3px solid #19b8de; border-radius: 4px; padding: 6pt 8pt; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid-page; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9.5pt; break-inside: auto; }
+th, td { border: 1px solid #d5e6ec; padding: 4pt 6pt; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #e6f5fa; color: #062a3a; }
+tr { break-inside: avoid; }
+ul, ol { margin: 4pt 0; padding-left: 16pt; }
+button { all: unset; }
+.md-code__bar button, .md-code__copy { display: none !important; }
+.md-code__bar { font: 8pt "SF Mono", Menlo, monospace; color: #5b7886; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* Cover / header */
+.x-cover { display: flex; align-items: center; gap: 14pt; padding-bottom: 10pt; margin-bottom: 8pt; border-bottom: 3px solid #19b8de; }
+.x-cover svg { width: 58pt; height: 58pt; flex: none; }
+.x-cover small { display: block; color: #5b7886; font-size: 9pt; letter-spacing: 0.04em; }
+.x-meta { display: grid; grid-template-columns: max-content 1fr; gap: 2pt 12pt; font-size: 9.5pt; margin: 6pt 0 10pt; }
+.x-meta dt { color: #5b7886; }
+.x-meta dd { margin: 0; overflow-wrap: anywhere; }
+.x-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; margin: 6pt 0; }
+.x-card { border: 1px solid #d5e6ec; border-radius: 6px; padding: 6pt 8pt; background: #f6fbfd; }
+.x-card b { display: block; font-size: 15pt; color: #0a7fa3; }
+.x-card span { font-size: 8.5pt; color: #5b7886; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Conversation */
+.x-msg { margin: 10pt 0; break-inside: auto; }
+.x-msg__head { display: flex; gap: 8pt; align-items: baseline; font-size: 9pt; color: #5b7886; margin-bottom: 2pt; }
+.x-msg__who { font-weight: 700; font-size: 10pt; color: #0a7fa3; }
+.x-msg--user .x-msg__who { color: #a46a00; }
+.x-msg--system .x-msg__who { color: #b42318; }
+.x-msg__body { padding: 4pt 0 4pt 10pt; border-left: 2px solid #19b8de; }
+.x-msg--user .x-msg__body { border-left-color: #e3a72f; background: #fffaf0; padding: 6pt 10pt; border-radius: 0 4px 4px 0; white-space: pre-wrap; }
+.x-msg__error { color: #b42318; }
+.x-tools { margin: 4pt 0; padding: 0; list-style: none; font-size: 9pt; }
+.x-tools li { margin: 2pt 0; }
+.x-ok { color: #0f7b4a; }
+.x-bad { color: #b42318; }
+.x-muted { color: #5b7886; }
+.x-foot { margin-top: 18pt; padding-top: 6pt; border-top: 1px solid #d5e6ec; font-size: 8.5pt; color: #5b7886; }

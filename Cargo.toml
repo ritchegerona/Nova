@@ -1,0 +1,177 @@
+[package]
+name = "nova"
+version = "3.3.0"
+edition = "2021"
+description = "NOVA — your personal AI assistant."
+license-file = "LICENSE"
+repository = "https://github.com/ritchegerona/Nova"
+readme = "README.md"
+keywords = ["cli", "terminal", "ai", "agent", "tui", "web", "nova"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = [
+    ".github/",
+    ".opencode/",
+    "benchmarks/",
+    "nova-rescue/",
+    "pack/",
+    "report/",
+    "src/nova.egg-info/",
+    "comparison_report.json",
+    "inventory.json",
+    "inventory_nonroot.json",
+    "msr_hash.txt",
+]
+
+[dependencies]
+# NOVA Ironman dashboard web app (axum HTTP + WebSocket server)
+axum = { version = "0.7", features = ["ws"] }
+tokio-tungstenite = "0.21"
+
+tokio = { version = "1.53.2", features = ["full"] }
+reqwest = { version = "0.13.5", features = ["json", "stream", "blocking", "form", "socks"] }
+serde = { version = "1.0", features = ["derive"] }
+uuid = { version = "1.17", features = ["v4", "serde"], optional = true }
+csv = { version = "1.3", optional = true }
+serde_json = "1.0"
+regex = "1.10"
+walkdir = "2.5"
+async-trait = "0.1.92"
+dirs = "7.0.0"
+# Process-group kill for hook/exec children: on timeout, grandchildren (e.g.
+# `sleep 30` spawned by a hook script) must die too, or they hold the pipe
+# write-ends and the reader threads block until the grandchild exits.
+libc = "0.2"
+# `which` for probing whether a binary exists on PATH (used by auto-install).
+which = "6.0"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+memchr = "2.7"
+memmem = "0.1"
+memmap2 = "0.9"
+unicode-width = "0.2"
+# Cockpit System Monitor: CPU and memory only (no disks/network/users), sampled
+# on a background thread so the UI thread never blocks.
+sysinfo = { version = "0.40", default-features = false, features = ["system", "disk", "network"] }
+chrono = { version = "0.4", features = ["serde"] }
+# Authoritative structured-memory store. `bundled` keeps the SQLite build
+# self-contained (no system libsqlite3 needed) and enables FTS5 full-text search.
+rusqlite = { version = "0.37", default-features = false, features = ["bundled"] }
+# dependency graph (via the optional pdf-extract feature); a direct dep makes
+# the hash explicit and survives `--no-default-features` builds.
+sha2 = "0.10"
+hmac = "0.12"
+hex = { version = "0.4", optional = true }
+# NOVAVPN - WireGuard-inspired personal VPN
+ring = { version = "0.17", optional = true }
+# NOVATOR - v3 onion address derivation (SHA3-256 checksum).
+sha3 = { version = "0.10", optional = true }
+blake3 = { version = "1.5", optional = true }
+getrandom = { version = "0.3", optional = true }
+stun-client = { version = "0.1", optional = true }
+clap = { version = "4.5", features = ["derive"], optional = true }
+
+# --- file intelligence (extract layer) -------------------------------------
+# Every parser dependency is optional and pulled in by the matching
+# `format-*` feature so builds can drop a family of parsers entirely.
+quick-xml = { version = "0.42", optional = true }
+toml = { version = "1", optional = true }
+base64 = "0.22"
+urlencoding = "2.1"
+yaml-rust2 = { version = "0.13", optional = true }
+# Zip containers only need deflate; the default feature set drags in
+# aes/zstd/lzma/zopfli which we neither want to compile nor would ever run.
+zip = { version = "9", default-features = false, features = ["deflate-flate2"], optional = true }
+pdf-extract = { version = "0.12", optional = true }
+# `nova desktop`: the dashboard in a native window (WKWebView on macOS,
+# WebKitGTK on Linux). Behind the `desktop` feature so default builds and CI
+# never need WebKitGTK.
+wry = { version = "0.58", optional = true }
+tao = { version = "0.38", optional = true }
+
+# tokio-tun is Linux-only (TUN/TAP via ioctl). On other platforms we use a stub.
+# NOTE: this section must stay AFTER all [dependencies] entries: a table header
+# switches context, so placed above, every dep below it would become
+# Linux-only and silently vanish from macOS/Windows builds.
+[target.'cfg(target_os = "macos")'.dependencies]
+# The macOS Edit menu for `nova desktop`: WKWebView gets Cmd+C/V/X/A only through it.
+muda = { version = "0.22", optional = true }
+# Already compiled as wry's own dependencies; named to turn off Writing Tools.
+objc2 = { version = "0.6", optional = true }
+objc2-web-kit = { version = "0.3", optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+tokio-tun = { version = "0.4", default-features = false }
+
+[features]
+default = [
+    "format-structured",
+    "format-tabular",
+    "format-documents",
+    "format-pdf",
+    "dep:blake3",
+    "dep:hex",
+]
+# `nova desktop`: native app window (see scripts/make-mac-app.sh, scripts/package-linux.sh)
+desktop = ["dep:wry", "dep:tao", "dep:muda", "dep:objc2", "dep:objc2-web-kit"]
+# NOVAVPN module
+vpn = [
+    "dep:ring",
+    "dep:blake3",
+    "dep:getrandom",
+    "dep:stun-client",
+    "dep:clap",
+    "dep:hex",
+    "dep:uuid",
+]
+# NOVATOR module (library-only; requires an external `tor` binary at runtime)
+tor = [
+    "dep:uuid",
+    "dep:sha3",
+    "dep:ring",
+    "dep:getrandom",
+    "dep:hex",
+]
+# JSON/YAML/TOML/XML parsing
+format-structured = ["dep:toml", "dep:yaml-rust2", "dep:quick-xml"]
+# CSV, XLSX, ODS (spreadsheets need zip + quick-xml)
+format-tabular = ["dep:csv", "dep:zip", "dep:quick-xml"]
+# DOCX, ODT (document containers need zip + quick-xml)
+format-documents = ["dep:zip", "dep:quick-xml"]
+# PDF text extraction
+format-pdf = ["dep:pdf-extract"]
+
+[[bench]]
+name = "perf"
+harness = false
+
+[[example]]
+name = "smoke_vpn_tor"
+required-features = ["vpn", "tor"]
+
+[[bin]]
+name = "nova-vpn"
+path = "src/bin/nova_vpn.rs"
+required-features = ["vpn"]
+
+
+[dev-dependencies]
+tempfile = "3.15"
+chrono = { version = "0.4", features = ["serde"] }
+shellexpand = "3"
+
+# Dev builds that run like the release binary: the dependencies doing all
+# the per-frame and per-call work (ratatui, serde, regex, tokio) are fully
+# optimized once, while the app crate stays fast to recompile at O1. Slim
+# line-tables debuginfo keeps relinks quick but backtraces readable.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,83 @@
+# Build artifacts
+/target
+/.slim/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
+.venv
+
+# Python caches / tooling
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+
+# macOS
+.DS_Store
+
+# Local data / runtime
+.nova/
+/pack/
+/report/
+/learning_material
+
+# Logs
+*.log
+log_*.log
+
+# Temporary / legacy scratch files
+chunk_*.txt
+*.bak
+
+# Scratch / comparison data (never commit)
+comparison_report.json
+inventory.json
+inventory_nonroot.json
+
+# Local tool authorization state (never commit)
+tools-auth*.json
+
+# Decrypted outputs (do not commit recovered files)
+*.xlsx
+decrypted_*.xlsx
+decrypted_output.xlsx
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+# Forensic toolkit generated output (never commit)
+forensic_output/
+
+# JavaScript dependencies are restored by npm install, never committed.
+node_modules/
+
+# lists, scan output, device dumps. Keep it outside the repository.
+rtu_*
+scan_targets.txt
+network_scan_service.*
+iphone_*
+
+report/
+src/report/
+# output must never be committable by accident.
+
+# Python build metadata from `pip install -e`
+*.egg-info/
+
+# Dashboard build output (scripts/nova-launch.sh builds it)
+web/dist/
+exports/
+
+# Desktop app packages (scripts/make-mac-app.sh, scripts/package-linux.sh)
+/dist/

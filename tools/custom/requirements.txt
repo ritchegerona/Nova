@@ -1,0 +1,21 @@
+# NOVA Python toolkit — external (non-stdlib) dependencies.
+#
+# Only tools that actually import third-party packages are listed here.
+# Every other tool under tools/custom/ is pure stdlib and needs nothing.
+#
+# Install with:
+#   pip install -r tools/custom/requirements.txt
+#
+# Forensic document analysis
+python-docx==1.1.0
+python-pptx==1.0.2
+openpyxl==3.1.2
+
+# Image forensics (ELA, noise consistency)
+Pillow==10.3.0
+
+# Report generation (PDF from HTML)
+weasyprint==61.1
+
+# Office library (tools/custom/office): PDF writer
+reportlab>=4.0
