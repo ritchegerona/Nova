@@ -46,8 +46,6 @@ curl -fsSL https://raw.githubusercontent.com/ritchegerona/Nova/master/install.sh
 irm https://raw.githubusercontent.com/ritchegerona/Nova/master/install.ps1 | iex
 ```
 
-The repository is private, so these URLs work only with access to it.
-
 The installer handles everything: Rust toolchain, system build dependencies
 (gcc, pkg-config, OpenSSL, Chromium), builds the release binary from `master`,
 and places it on your `PATH`. Already have Rust? `cargo install --git
