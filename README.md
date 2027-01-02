@@ -6,6 +6,14 @@
 > extension build repository, made public for testing. Expect changes, and report
 > problems as issues here.
 
+<p align="center">
+  <a href="docs/media/nova-overview.mp4"><img src="docs/media/nova-overview.jpg" alt="Watch the 2-minute NOVA overview video" width="720"></a>
+  <br>
+  <b><a href="docs/media/nova-overview.mp4">Watch the 2-minute overview</a></b>
+  <br>
+  <sub>App images are screenshots of v3.3.0. The voice is AI-generated.</sub>
+</p>
+
 **NOVA is a general-purpose AI agent with a web dashboard and a desktop app.** Talks to any OpenAI-compatible model and works your workspace with real tools: files, shell, SSH, and the web.
 
 Built with `tokio` + `axum` in pure Rust, with a React + TypeScript dashboard. Single crate, edition 2021.
