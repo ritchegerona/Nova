@@ -7,12 +7,31 @@
 > problems as issues here.
 
 <p align="center">
-  <a href="docs/media/nova-overview.mp4"><img src="docs/media/nova-overview.jpg" alt="Watch the 2-minute NOVA overview video" width="720"></a>
+  <a href="https://ritchegerona.github.io/#nova-demo"><img src="docs/media/nova-demo.jpg" alt="Watch the 90-second NOVA demo video" width="720"></a>
   <br>
-  <b><a href="docs/media/nova-overview.mp4">Watch the 2-minute overview</a></b>
+  <b><a href="https://ritchegerona.github.io/#nova-demo">Watch the 90-second demo</a></b> · <a href="docs/media/nova-demo.mp4">video file</a>
   <br>
-  <sub>App images are screenshots of v3.3.0. The voice is AI-generated.</sub>
+  <sub>Real recording of v3.3.0 with sample data. Some parts are sped up. The voice is AI-generated.</sub>
 </p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="docs/media/screenshots/home.jpg"><img src="docs/media/screenshots/home.jpg" alt="NOVA Command page with quick actions and chat"></a><br><sub>Command: ask in plain words or start from a suggestion</sub></td>
+    <td width="50%" align="center"><a href="docs/media/screenshots/approval.jpg"><img src="docs/media/screenshots/approval.jpg" alt="Dialog asking: Write this file?"></a><br><sub>NOVA shows the exact file and waits for your yes</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/media/screenshots/quote-result.jpg"><img src="docs/media/screenshots/quote-result.jpg" alt="Chat showing a finished quote table"></a><br><sub>A quote worked out from site notes and a price list</sub></td>
+    <td width="50%" align="center"><a href="docs/media/screenshots/documents.jpg"><img src="docs/media/screenshots/documents.jpg" alt="Documents page listing four files"></a><br><sub>Documents: every file in the workspace</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="docs/media/screenshots/automation.jpg"><img src="docs/media/screenshots/automation.jpg" alt="Automation page with one scheduled task"></a><br><sub>Automation: run a task on the days you pick</sub></td>
+    <td width="50%" align="center"><a href="docs/media/screenshots/providers.jpg"><img src="docs/media/screenshots/providers.jpg" alt="List of AI providers"></a><br><sub>Agents: choose the AI provider</sub></td>
+  </tr>
+</table>
+
+<sub>Taken in v3.3.0. All names, prices and files shown are sample data.</sub>
 
 **NOVA is a general-purpose AI agent with a web dashboard and a desktop app.** Talks to any OpenAI-compatible model and works your workspace with real tools: files, shell, SSH, and the web.
 
